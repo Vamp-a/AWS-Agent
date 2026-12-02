@@ -1,0 +1,276 @@
+/* Basic chat-app styling. Dark theme, iMessage-ish bubbles.
+   Mobile-friendly: dvh viewport units so iOS Safari URL-bar collapse
+   doesn't crop content, safe-area insets so notched devices don't clip
+   the header or the last message, and tightened spacing under 480px. */
+
+:root {
+  --bg:              #0f172a;
+  --bg-raised:       #111c33;
+  --border:          #1e293b;
+  --text:            #e2e8f0;
+  --text-dim:        #94a3b8;
+  --accent:          #2563eb;
+  --assistant-bg:    #1e293b;
+  --user-bg:         var(--accent);
+  --live:            #4ade80;
+  --disconnected:    #f87171;
+
+  /* Horizontal gutters, tightened on narrow screens via the media query. */
+  --gutter-x: 1rem;
+  --header-pad-x: 1.25rem;
+  --header-pad-y: 0.85rem;
+  --avatar-size: 44px;
+  --msg-avatar-size: 32px;
+  --bubble-max: 82%;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  /* Stop iOS from re-sizing text when the device rotates. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  /* Never scroll the page itself; the .chat element owns scrolling. */
+  overscroll-behavior: none;
+}
+
+body {
+  /* 100vh is wrong on iOS Safari (includes the collapsing URL bar);
+     dvh follows the actual visible viewport. Keep 100vh as a fallback
+     for browsers that don't understand dvh yet. */
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Kill the blue flash when tapping anything on mobile. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --- Header -------------------------------------------------------- */
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding:
+    calc(var(--header-pad-y) + env(safe-area-inset-top))
+    calc(var(--header-pad-x) + env(safe-area-inset-right))
+    var(--header-pad-y)
+    calc(var(--header-pad-x) + env(safe-area-inset-left));
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.chat-avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.chat-header-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-name {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.chat-status {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.chat-status.live         { color: var(--live); }
+.chat-status.disconnected { color: var(--disconnected); }
+
+/* --- Chat area ---------------------------------------------------- */
+
+.chat {
+  flex: 1;
+  min-height: 0;             /* let flex child scroll properly */
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding:
+    1.25rem
+    calc(var(--gutter-x) + env(safe-area-inset-right))
+    calc(1.25rem + env(safe-area-inset-bottom))
+    calc(var(--gutter-x) + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-state {
+  margin: auto;
+  color: var(--text-dim);
+  text-align: center;
+  font-size: 0.95rem;
+  padding: 0 1rem;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* --- Message bubbles --------------------------------------------- */
+
+.msg {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-end;
+  max-width: 100%;
+  min-width: 0;             /* allow flex children to shrink */
+}
+
+.msg-avatar {
+  width: var(--msg-avatar-size);
+  height: var(--msg-avatar-size);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.bubble {
+  padding: 0.6rem 0.9rem;
+  border-radius: 18px;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;  /* long URLs / unbroken tokens stay inside */
+  max-width: var(--bubble-max);
+}
+
+.bubble-time {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Assistant on the left */
+.msg-assistant .bubble {
+  background: var(--assistant-bg);
+  color: var(--text);
+  border-bottom-left-radius: 6px;
+}
+.msg-assistant .bubble-time {
+  text-align: left;
+  padding-left: 0.3rem;
+}
+
+/* User on the right */
+.msg-user {
+  justify-content: flex-end;
+}
+.msg-user .bubble {
+  background: var(--user-bg);
+  color: #ffffff;
+  border-bottom-right-radius: 6px;
+}
+.msg-user .bubble-time {
+  text-align: right;
+  padding-right: 0.3rem;
+}
+
+/* System notes (tool-call chips) — small, centered, muted. */
+.system-note {
+  align-self: center;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  margin: 0.25rem 0;
+  max-width: 92%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* --- Typing indicator -------------------------------------------- */
+
+.typing {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 760px;
+  margin: 0.5rem auto 0;
+}
+
+.typing-bubble {
+  background: var(--assistant-bg);
+  padding: 0.6rem 0.9rem;
+  border-radius: 18px;
+  border-bottom-left-radius: 6px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.typing-bubble .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  animation: typing-bounce 1.2s ease-in-out infinite;
+}
+.typing-bubble .dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-bubble .dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0);   opacity: 0.5; }
+  30%           { transform: translateY(-4px); opacity: 1.0; }
+}
+
+/* --- Small-screen tightening ------------------------------------- */
+
+@media (max-width: 480px) {
+  :root {
+    --gutter-x: 0.75rem;
+    --header-pad-x: 0.9rem;
+    --header-pad-y: 0.75rem;
+    --avatar-size: 38px;
+    --msg-avatar-size: 28px;
+    --bubble-max: 85%;
+  }
+
+  .chat-name   { font-size: 0.95rem; }
+  .chat-status { font-size: 0.75rem; }
+  .bubble      { font-size: 0.95rem; padding: 0.55rem 0.8rem; }
+  .system-note { font-size: 0.75rem; }
+}
+
+/* Touch devices: let users long-press to copy text, but don't let
+   accidental drags select the whole page. */
+@media (pointer: coarse) {
+  .bubble, .system-note { user-select: text; }
+}

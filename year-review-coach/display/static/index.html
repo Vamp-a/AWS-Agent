@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111c33" />
+  <meta name="color-scheme" content="dark" />
+  <title>Year Coach — Chat</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="chat-header">
+    <img class="chat-avatar" src="/static/avatar.png" alt="" />
+    <div class="chat-header-info">
+      <div class="chat-name">Year Coach</div>
+      <div class="chat-status" id="status">connecting...</div>
+    </div>
+  </header>
+
+  <main class="chat" id="chat">
+    <div class="empty-state" id="empty-state">
+      <p>Start talking to say hi.</p>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="typing" id="typing" hidden>
+      <img class="msg-avatar" src="/static/avatar.png" alt="" />
+      <div class="typing-bubble">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

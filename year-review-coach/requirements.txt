@@ -1,0 +1,8 @@
+# Main class build (text chat). One install covers all free model options.
+strands-agents[gemini,openai,ollama]>=1.0
+python-dotenv>=1.0,<2
+requests>=2.31,<3
+# Optional live display page (also used by the voice demo)
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+websockets>=12,<16
