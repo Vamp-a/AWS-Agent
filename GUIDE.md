@@ -2,6 +2,8 @@
 
 You'll build an AI agent that interviews you about your 2026: what you planned, what happened, how you'd honestly rate it, what you'd change, and your plan for 2027. It saves your answers with real tools and ends with a scorecard you can screenshot.
 
+**Everything here is free.** No credit card, no AWS bill.
+
 ---
 
 ## Part A: For the organiser (before Saturday)
@@ -11,7 +13,8 @@ You'll build an AI agent that interviews you about your 2026: what you planned, 
 3. **Have a fallback ready.** Free tiers and model names change, and class wifi can be slow. Ollama (step 5) works fully offline, but the model download is a few GB, so ask students to install it *before* the event.
 4. **Tell students about privacy** (see the note at the bottom).
 5. **Send a pre-class message:** "Install Python 3.11+ and VS Code, create your free Gemini key (step 3), and bring a laptop."
-6. **No free Claude API exists.** Claude is available through Amazon Bedrock, which can cost money. Use it only as a speaker demo (step 9) on a capped AWS account.
+6. **Gemini's free tier is not guaranteed for every account.** Google sometimes restricts individual accounts/projects (403 "free tier not available"). Ask every student to also create a Groq key (step 4) so nobody is stuck.
+7. **No free Claude API exists.** Claude is available through Amazon Bedrock, which can cost money. Use it only as a speaker demo (step 9) on a capped AWS account.
 
 ---
 
@@ -50,7 +53,7 @@ Notes:
 ### Step 4: Backup A, Groq (free key, very fast)
 1. Go to **https://console.groq.com/keys**, sign up, and create a key.
 2. In `.env`, set `GROQ_API_KEY=your-key` and `MODEL_PROVIDER=groq`.
-3. If the model is not found, pick a current model from Groq's model list and set `GROQ_MODEL=`.
+3. The default model is `openai/gpt-oss-20b`. If you get a "model not found" error, preflight prints the models your key can use. Pick a chat model (not `whisper`, `orpheus`, `guard` or `safeguard`) and set `GROQ_MODEL=` in `.env`. `openai/gpt-oss-120b` is a bigger fallback.
 
 ### Step 5: Backup B, Ollama (free, offline, private)
 1. Install Ollama from **https://ollama.com** (do this at home, not on class wifi).
@@ -117,6 +120,7 @@ Set `MODEL_PROVIDER=bedrock` and optionally `BEDROCK_MODEL_ID`. This uses your A
 
 | Problem | Fix |
 |---|---|
+| 403 "free tier is not available for this project" | Google has restricted that account/project. It is not your code or a typo in the key. Don't enable billing. Try a key from a different personal Google account, or use Groq or Ollama (steps 4 and 5). |
 | `GOOGLE_API_KEY is not set` | Check that `.env` exists (not just `.env.example`) and the key follows `=` with no spaces or quotes. |
 | 429 / quota / rate limit | Wait a minute, or switch provider (steps 4 and 5). |
 | Model not found / 404 | Model names change. Set `GEMINI_TEXT_MODEL` / `GROQ_MODEL` to a current one. |
